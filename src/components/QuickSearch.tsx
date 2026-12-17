@@ -3,6 +3,10 @@ import QuickSearchButton from '@/components/QuickSearchButton'
 import type {SearchFilters} from '@/types/search'
 import type {LucideIcon} from 'lucide-react'
 
+interface QuickSearchProps {
+  onSearch: (filters: SearchFilters) => void
+}
+
 interface QuickSearchOption {
   id: string
   label: string
@@ -45,7 +49,7 @@ const quickSearchOptions: QuickSearchOption[] = [
   }
 ]
 
-export default function QuickSearch() {
+export default function QuickSearch({onSearch}: QuickSearchProps) {
   return (
     <section className="w-full max-w-lg">
       <h2 className="mb-3 text-lg font-semibold text-gray-900">Quick Search</h2>
@@ -58,6 +62,7 @@ export default function QuickSearch() {
               icon={option.icon}
               iconClassName={option.iconClassName}
               hoverClassName={option.hoverClassName}
+              onClick={() => onSearch(option.filters)}
             />
           </li>
         ))}
