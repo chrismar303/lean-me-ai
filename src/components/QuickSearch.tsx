@@ -1,27 +1,47 @@
 import {Flame, Dumbbell, Leaf} from 'lucide-react'
 import QuickSearchButton from '@/components/QuickSearchButton'
+import type {SearchFilters} from '@/types/search'
+import type {LucideIcon} from 'lucide-react'
 
-const quickSearchOptions = [
+interface QuickSearchOption {
+  id: string
+  label: string
+  icon: LucideIcon
+  iconClassName: string
+  hoverClassName: string
+  filters: SearchFilters
+}
+
+const quickSearchOptions: QuickSearchOption[] = [
   {
     id: 'low-calorie',
     label: 'Low Calories',
     icon: Flame,
     iconClassName: 'text-orange-500',
-    hoverClassName: 'hover:border-orange-400 hover:bg-orange-50'
+    hoverClassName: 'hover:border-orange-400 hover:bg-orange-50',
+    filters: {
+      maxCalories: 400
+    }
   },
   {
     id: 'high-protein',
     label: 'High Protein',
     icon: Dumbbell,
     iconClassName: 'text-blue-600',
-    hoverClassName: 'hover:border-blue-400 hover:bg-blue-50'
+    hoverClassName: 'hover:border-blue-400 hover:bg-blue-50',
+    filters: {
+      minProtein: 32
+    }
   },
   {
     id: 'vegetarian',
     label: 'Vegetarian',
     icon: Leaf,
     iconClassName: 'text-green-600',
-    hoverClassName: 'hover:border-green-400 hover:bg-green-50'
+    hoverClassName: 'hover:border-green-400 hover:bg-green-50',
+    filters: {
+      vegetarian: true
+    }
   }
 ]
 
