@@ -7,6 +7,7 @@ import type {SearchFilters} from '@/types/search'
 export default function MealSearch() {
   function handleSearch(filters: SearchFilters): void {
     console.log('Search Filters', filters)
+    // TODO replace with backend api request
   }
 
   return (
@@ -21,7 +22,7 @@ export default function MealSearch() {
         <div className="flex-1 border-t border-gray-200" />
       </div>
 
-      <SearchForm />
+      <SearchForm onSearch={handleSearch} />
     </div>
   )
 }

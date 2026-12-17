@@ -1,9 +1,12 @@
-'use client'
-
 import {useState} from 'react'
 import type {SubmitEvent} from 'react'
+import type {SearchFilters} from '@/types/search'
 
-export default function SearchForm() {
+interface SearchFormProps {
+  onSearch: (filters: SearchFilters) => void
+}
+
+export default function SearchForm({onSearch}: SearchFormProps) {
   const [location, setLocation] = useState('')
   const [calories, setCalories] = useState('')
   const [protein, setProtein] = useState('')
@@ -11,12 +14,12 @@ export default function SearchForm() {
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
 
-    const searchRequest = {
-      location: location.trim(),
-      calories: Number(calories),
-      protein: Number(protein)
+    const searchRequest: SearchFilters = {
+      location: location.trim() || undefined,
+      maxCalories: calories === '' ? undefined : Number(calories),
+      minProtein: protein === '' ? undefined : Number(protein)
     }
-    // TODO: send request to backend
+    onSearch(searchRequest)
   }
 
   return (
