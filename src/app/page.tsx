@@ -1,5 +1,4 @@
-import QuickSearch from '@/components/QuickSearch'
-import SearchForm from '@/components/SearchForm'
+import MealSearch from '@/components/MealSearch'
 
 export default function Home() {
   return (
@@ -10,23 +9,7 @@ export default function Home() {
         Find food that fits your goals
       </p>
 
-      <div className="mt-8  w-full max-w-lg">
-        <QuickSearch />
-
-        <div className="my-6 flex items-center gap-4">
-          <div className="flex-1 border-t border-gray-200" />
-
-          <span className="text-sm text-gray-500">
-            Or customize your search
-          </span>
-
-          <div className="flex-1 border-t border-gray-200" />
-        </div>
-
-        <div className="mt-8 flex w-full justify-center">
-          <SearchForm />
-        </div>
-      </div>
+      <MealSearch />
     </main>
   )
 }
