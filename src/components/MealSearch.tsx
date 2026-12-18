@@ -5,6 +5,8 @@ import LocationInput from '@/components/LocationInput'
 import QuickSearch from '@/components/QuickSearch'
 import SearchForm from '@/components/SearchForm'
 import type {SearchFilters} from '@/types/search'
+import {filterMeals} from '@/utils/filterMeals'
+import {sampleMeals} from '@/data/sampleMeals' // TODO can be removed after backend connected
 
 export default function MealSearch() {
   const [location, setLocation] = useState('')
@@ -17,6 +19,11 @@ export default function MealSearch() {
 
     console.log('Search Filters', searchRequest)
     // TODO replace with backend api request
+
+    const results = filterMeals(sampleMeals, searchRequest)
+    console.log('FILTERS APPLIED')
+    console.log('Search Filter', searchRequest)
+    console.log('Search Results', results)
   }
 
   return (
