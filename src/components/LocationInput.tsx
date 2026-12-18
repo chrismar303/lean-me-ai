@@ -23,7 +23,7 @@ export default function LocationInput({value, onChange}: LocationInputProps) {
           type="text"
           name="location"
           id="location"
-          placeholder="Enter your city or ZIP code"
+          placeholder="city or ZIP code"
           value={value}
           onChange={e => onChange(e.target.value)}
           className="w-full rounded-lg border border-gray-300 py-3 pl-10 pr-3 text-gray-900"

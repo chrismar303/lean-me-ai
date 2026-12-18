@@ -56,9 +56,9 @@ export default function QuickSearch({onSearch}: QuickSearchProps) {
     <section className="w-full max-w-lg">
       <h2 className="mb-3 text-lg font-semibold text-gray-900">Quick Search</h2>
 
-      <ul className="flex gap-4">
+      <ul className="flex gap-2 sm:gap-4">
         {quickSearchOptions.map(option => (
-          <li key={option.id} className="flex-1">
+          <li key={option.id} className="min-w-0 flex-1">
             <QuickSearchButton
               label={option.label}
               icon={option.icon}
