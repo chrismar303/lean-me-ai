@@ -24,7 +24,8 @@ const quickSearchOptions: QuickSearchOption[] = [
     iconClassName: 'text-orange-500',
     hoverClassName: 'hover:border-orange-400 hover:bg-orange-50',
     filters: {
-      maxCalories: 400
+      maxCalories: 400,
+      sortBy: 'calories-asc'
     }
   },
   {
@@ -34,7 +35,8 @@ const quickSearchOptions: QuickSearchOption[] = [
     iconClassName: 'text-blue-600',
     hoverClassName: 'hover:border-blue-400 hover:bg-blue-50',
     filters: {
-      minProtein: 32
+      minProtein: 32,
+      sortBy: 'protein-desc'
     }
   },
   {
