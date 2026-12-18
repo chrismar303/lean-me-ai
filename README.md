@@ -6,6 +6,12 @@ LeanMe AI is a nutrition-focused food discovery application designed to help use
 
 The project aims to help users make informed food choices when dining out by combining structured nutrition data, location-based search, intelligent meal recommendations, and conversational AI.
 
+## Live Demo
+
+[Try LeanMe AI](https://lean-me-ai.vercel.app/)
+
+_Currently an interactive prototype using sample nutrition data._
+
 ## Application Preview
 
 |                                Homepage                                 |                               Search Results                                |
