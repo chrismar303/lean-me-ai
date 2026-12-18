@@ -34,6 +34,7 @@ export default function SearchForm({onSearch}: SearchFormProps) {
           <input
             type="number"
             min={1}
+            step={1}
             name="calories"
             id="calories"
             placeholder="500"
@@ -52,6 +53,7 @@ export default function SearchForm({onSearch}: SearchFormProps) {
           <input
             type="number"
             min={0}
+            step={1}
             name="protein"
             id="protein"
             placeholder="32"
