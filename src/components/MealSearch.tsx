@@ -7,6 +7,7 @@ import SearchForm from '@/components/SearchForm'
 import SearchResults from '@/components/SearchResults'
 import type {Meal} from '@/types/meal'
 import type {SearchFilters} from '@/types/search'
+import {sortMeals} from '@/utils/sortMeals'
 import {filterMeals} from '@/utils/filterMeals'
 import {sampleMeals} from '@/data/sampleMeals' // TODO can be removed after backend connected
 
@@ -24,7 +25,8 @@ export default function MealSearch() {
     // TODO replace with backend api request
 
     const matchingMeals = filterMeals(sampleMeals, searchRequest)
-    setResults(matchingMeals)
+    const sortedMeals = sortMeals(matchingMeals, searchRequest.sortBy)
+    setResults(sortedMeals)
   }
 
   return (
