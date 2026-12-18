@@ -8,7 +8,7 @@ interface SearchResultsProps {
 export default function SearchResults({meals}: SearchResultsProps) {
   return (
     <section className="mt-8">
-      <h2 className="text-lg font-semibold text-gray-900">
+      <h2 aria-live="polite" className="text-lg font-semibold text-gray-900">
         {meals.length} {meals.length === 1 ? 'meal' : 'meals'} found
       </h2>
 

@@ -21,9 +21,7 @@ export default function MealSearch() {
       location: location.trim() || undefined
     }
 
-    console.log('Search Filters', searchRequest)
-    // TODO replace with backend api request
-
+    // TODO: Replace local meal processing with backend API request
     const matchingMeals = filterMeals(sampleMeals, searchRequest)
     const sortedMeals = sortMeals(matchingMeals, searchRequest.sortBy)
     setResults(sortedMeals)
