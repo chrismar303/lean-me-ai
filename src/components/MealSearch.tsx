@@ -29,6 +29,11 @@ export default function MealSearch() {
 
   return (
     <div className="mt-8 w-full max-w-lg">
+      <p className="mb-4 text-sm text-gray-500">
+        Preview version: Search results use sample data. Location-based search
+        is not yet available.
+      </p>
+
       <LocationInput value={location} onChange={setLocation} />
 
       <QuickSearch onSearch={handleSearch} />
@@ -42,6 +47,11 @@ export default function MealSearch() {
       </div>
 
       <SearchForm onSearch={handleSearch} />
+
+      <div role="status" className="sr-only">
+        {results !== null &&
+          `${results.length} ${results.length === 1 ? 'meal' : 'meals'} found`}
+      </div>
 
       {results !== null && <SearchResults meals={results} />}
     </div>
