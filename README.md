@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeanMe AI
+
+**Find food that fits your goals.**
+
+LeanMe AI is a nutrition-focused food discovery application designed to help users find meals that align with their dietary preferences, nutritional goals, and location.
+
+The project aims to help users make informed food choices when dining out by combining structured nutrition data, location-based search, intelligent meal recommendations, and conversational AI.
+
+## Current Version
+
+**v0.1.0 — Interactive Frontend Prototype**
+
+The current version establishes the foundational user interface and meal search functionality using a sample dataset.
+
+## Features
+
+- Quick search for low-calorie, high-protein, and vegetarian meals
+- Custom calorie and protein filters
+- Nutritional information displayed through reusable meal cards
+- Rule-based meal filtering and sorting
+- Location input for future location-based search
+- Input validation and empty-result handling
+- Responsive desktop and mobile layouts
+- Keyboard navigation and accessible search result announcements
+
+## Technology Stack
+
+| Technology   | Purpose                        |
+| ------------ | ------------------------------ |
+| Next.js      | Application framework          |
+| React        | Component-based user interface |
+| TypeScript   | Static type checking           |
+| Tailwind CSS | Styling and responsive design  |
+| Lucide React | Interface icons                |
+| ESLint       | Static code analysis           |
+
+## Architecture
+
+The current application uses a component-based architecture with centralized search coordination and separate utilities for meal filtering and sorting.
+
+```text
+src/
+├── app/
+├── components/
+├── data/
+├── types/
+└── utils/
+```
+
+- `app/`: Application pages and layouts
+- `components/`: Reusable user interface components
+- `data/`: Temporary sample meal dataset
+- `types/`: Shared TypeScript types and interfaces
+- `utils/`: Meal filtering and sorting logic
+
+Search state is managed by the parent search component, allowing quick search and custom search to share the same processing logic.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository and navigate to the project directory.
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Code Quality
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run TypeScript validation:
 
-## Learn More
+```bash
+npx tsc --noEmit
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run ESLint:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Production Build
 
-## Deploy on Vercel
+```bash
+npm run build
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development Roadmap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Version | Milestone                                    |
+| ------- | -------------------------------------------- |
+| v0.1    | Interactive frontend prototype               |
+| v0.2    | Backend API and full-stack integration       |
+| v0.3    | Nutrition database and real restaurant data  |
+| v0.4    | Location-based restaurant and meal discovery |
+| v0.5    | Machine learning recommendation engine       |
+| v0.6    | Conversational AI agent and tool integration |
+| v1.0    | Deployed MVP with testing and documentation  |
+
+## Current Limitations
+
+- Meal and restaurant information is fictional and intended for demonstration purposes.
+- Location input does not currently influence search results.
+- Meal recommendations use deterministic filtering and sorting rather than machine learning.
+- Search processing currently occurs on the client.
+- Backend services and persistent data storage have not yet been implemented.
+- Full accessibility compliance has not been verified. Color contrast improvements remain under consideration.
+
+## Project Status
+
+LeanMe AI is under active development. Future versions will introduce backend services, verified nutritional data, geospatial search, machine learning recommendations, and AI-powered food discovery.
