@@ -1,7 +1,6 @@
-
 # LeanMe AI Backend
 
-The Python backend for LeanMe AI.
+The Python backend for LeanMe AI, built with FastAPI.
 
 ## Requirements
 
@@ -19,7 +18,7 @@ cd backend
 
 Windows:
 
-```bash
+```powershell
 py -3.14 -m venv .venv
 ```
 
@@ -43,19 +42,43 @@ Windows (Command Prompt):
 .venv\Scripts\activate.bat
 ```
 
-macOS / Linux (Bash or Zsh):
+macOS / Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### Verify the Python version
+### Install dependencies
 
 ```bash
-python --version
+python -m pip install -r requirements.txt
 ```
 
-### Deactivate the virtual environment
+### Start the development server
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The API will be available at http://localhost:8000.
+
+## API Documentation
+
+- [Swagger UI](http://localhost:8000/docs)
+- [ReDoc](http://localhost:8000/redoc)
+- [OpenAPI Specification](http://localhost:8000/openapi.json)
+
+## API Endpoints
+
+| Method | Endpoint  | Description                      |
+| ------ | --------- | -------------------------------- |
+| GET    | `/health` | Check whether the API is running |
+
+## Stop the Development Environment
+
+Press `Ctrl+C` to stop the server.
+
+Deactivate the virtual environment:
 
 ```bash
 deactivate
