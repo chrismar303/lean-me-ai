@@ -54,6 +54,39 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+### Configure environment variables
+
+Create a `.env` file by copying `.env.example`.
+
+Windows (PowerShell):
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Windows (Command Prompt):
+
+```cmd
+copy .env.example .env
+```
+
+macOS / Linux:
+
+```bash
+cp .env.example .env
+```
+
+The following environment variables are supported:
+
+| Variable          | Description                                  | Example                 |
+| ----------------- | -------------------------------------------- | ----------------------- |
+| `ALLOWED_ORIGINS` | Comma-separated list of allowed CORS origins | `http://localhost:3000` |
+
+The `.env` file is loaded automatically when the application starts.
+Existing environment variables take precedence over values in `.env`.
+
+Do not commit the `.env` file to version control.
+
 ### Start the development server
 
 ```bash
@@ -61,6 +94,22 @@ python -m uvicorn app.main:app --reload
 ```
 
 The API will be available at http://localhost:8000.
+
+## CORS Configuration
+
+The backend uses CORS middleware to support cross-origin requests
+from authorized frontend origins.
+
+- Allowed origins are configured through `ALLOWED_ORIGINS`.
+- Allowed HTTP methods are `GET` and `POST`.
+- The `Content-Type` request header is permitted.
+- Credentialed cross-origin requests are disabled.
+
+If `ALLOWED_ORIGINS` is not configured, browsers are not
+permitted to access API responses from other origins.
+
+For production deployments, configure `ALLOWED_ORIGINS` with
+the deployed frontend origin through the hosting environment.
 
 ## API Documentation
 
