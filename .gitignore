@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Python virtual environments
+.venv/
+
+# Python bytecode and cache
+__pycache__/
+*.pyc
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
