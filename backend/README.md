@@ -70,9 +70,71 @@ The API will be available at http://localhost:8000.
 
 ## API Endpoints
 
-| Method | Endpoint  | Description                      |
-| ------ | --------- | -------------------------------- |
-| GET    | `/health` | Check whether the API is running |
+| Method | Endpoint        | Description                                        |
+| ------ | --------------- | -------------------------------------------------- |
+| GET    | `/health`       | Check whether the API is running                   |
+| POST   | `/meals/search` | Search meals using nutritional and dietary filters |
+
+### Meal Search
+
+`POST /meals/search`
+
+#### Request Body
+
+The endpoint accepts a JSON request body. All fields are optional.
+An empty JSON object returns all available meals.
+
+| Field       | Type    | Description                                                  |
+| ----------- | ------- | ------------------------------------------------------------ |
+| location    | string  | City or ZIP code (reserved for future location-based search) |
+| maxCalories | integer | Maximum calories, greater than 0                             |
+| minProtein  | integer | Minimum protein in grams, greater than or equal to 0         |
+| vegetarian  | boolean | Restrict results to vegetarian meals when true               |
+| sortBy      | string  | `calories-asc` or `protein-desc`                             |
+
+Numeric and boolean fields must use their corresponding JSON types.
+String representations such as `"400"` and `"true"` are not accepted.
+Unknown fields are rejected.
+
+#### Example Request
+
+```json
+{
+  "maxCalories": 400,
+  "minProtein": 32,
+  "sortBy": "calories-asc"
+}
+```
+
+#### Example Response
+
+```json
+[
+  {
+    "id": "1",
+    "name": "Grilled Chicken Sandwich",
+    "restaurant": "Sample Grill",
+    "calories": 390,
+    "protein": 35,
+    "vegetarian": false
+  }
+]
+```
+
+#### Response Codes
+
+| Status Code | Description                          |
+| ----------- | ------------------------------------ |
+| 200         | Search completed successfully        |
+| 422         | Invalid request or search parameters |
+
+An empty array is returned when no meals match the search criteria.
+
+#### Current Limitations
+
+- Search results are based on a sample dataset.
+- Location-based filtering is not yet implemented.
+- Search results use rule-based filtering and sorting.
 
 ## Stop the Development Environment
 
