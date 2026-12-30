@@ -7,24 +7,24 @@ import SearchForm from '@/components/SearchForm'
 import SearchResults from '@/components/SearchResults'
 import type {Meal} from '@/types/meal'
 import type {SearchFilters} from '@/types/search'
-import {sortMeals} from '@/utils/sortMeals'
-import {filterMeals} from '@/utils/filterMeals'
-import {sampleMeals} from '@/data/sampleMeals' // TODO can be removed after backend connected
+import {searchMeals} from '@/services/mealService'
 
 export default function MealSearch() {
   const [results, setResults] = useState<Meal[] | null>(null)
   const [location, setLocation] = useState('')
 
-  function handleSearch(filters: SearchFilters): void {
-    const searchRequest: SearchFilters = {
+  async function handleSearch(filters: SearchFilters): Promise<void> {
+    const searchOptions: SearchFilters = {
       ...filters,
       location: location.trim() || undefined
     }
 
-    // TODO: Replace local meal processing with backend API request
-    const matchingMeals = filterMeals(sampleMeals, searchRequest)
-    const sortedMeals = sortMeals(matchingMeals, searchRequest.sortBy)
-    setResults(sortedMeals)
+    try {
+      const meals = await searchMeals(searchOptions)
+      setResults(meals)
+    } catch (error) {
+      console.error('Meal search failed:', error)
+    }
   }
 
   return (

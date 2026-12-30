@@ -10,7 +10,7 @@ The project aims to help users make informed food choices when dining out by com
 
 [Try LeanMe AI](https://lean-me-ai.vercel.app/)
 
-_Currently an interactive prototype using sample nutrition data._
+_Currently running v0.1, an interactive frontend prototype using sample nutrition data. Full-stack integration is under development._
 
 ## Application Preview
 
@@ -18,20 +18,23 @@ _Currently an interactive prototype using sample nutrition data._
 | :---------------------------------------------------------------------: | :-------------------------------------------------------------------------: |
 | <img src="docs/screenshots/homepage.webp" width="280" alt="Homepage" /> | <img src="docs/screenshots/search.webp" width="280" alt="Search results" /> |
 
-The current version establishes the foundational user interface and meal search functionality using a sample dataset.
-
 ## Features
 
 - Quick search for low-calorie, high-protein, and vegetarian meals
 - Custom calorie and protein filters
 - Nutritional information displayed through reusable meal cards
-- Rule-based meal filtering and sorting
+- Backend-driven meal filtering and sorting
+- REST API integration through a dedicated frontend service layer
+- Request and response validation using Pydantic
+- Environment-based CORS configuration
 - Location input for future location-based search
 - Input validation and empty-result handling
 - Responsive desktop and mobile layouts
 - Keyboard navigation and accessible search result announcements
 
 ## Technology Stack
+
+### Frontend
 
 | Technology   | Purpose                        |
 | ------------ | ------------------------------ |
@@ -40,28 +43,87 @@ The current version establishes the foundational user interface and meal search 
 | TypeScript   | Static type checking           |
 | Tailwind CSS | Styling and responsive design  |
 | Lucide React | Interface icons                |
+| Fetch API    | HTTP communication             |
 | ESLint       | Static code analysis           |
+
+### Backend
+
+| Technology    | Purpose                            |
+| ------------- | ---------------------------------- |
+| Python        | Backend programming language       |
+| FastAPI       | REST API framework                 |
+| Pydantic      | Data validation and serialization  |
+| Uvicorn       | ASGI server                        |
+| python-dotenv | Environment variable configuration |
 
 ## Architecture
 
-The current application uses a component-based architecture with centralized search coordination and separate utilities for meal filtering and sorting.
+LeanMe AI uses a full-stack architecture with a component-based frontend and a layered backend. The frontend manages user interactions and application state, while the backend handles data validation and meal search processing.
+
+### Frontend
 
 ```text
 src/
 ├── app/
 ├── components/
 ├── data/
+├── services/
 ├── types/
 └── utils/
 ```
 
 - `app/`: Application pages and layouts
 - `components/`: Reusable user interface components
-- `data/`: Temporary sample meal dataset
+- `data/`: Legacy frontend sample meal dataset
+- `services/`: Backend API communication
 - `types/`: Shared TypeScript types and interfaces
-- `utils/`: Meal filtering and sorting logic
+- `utils/`: Legacy frontend filtering and sorting utilities
 
-Search state is managed by the parent search component, allowing quick search and custom search to share the same processing logic.
+Search state is managed by the parent search component, allowing quick search and custom search to share the same API integration.
+
+### Backend
+
+```text
+backend/
+├── app/
+│   ├── data/
+│   ├── routers/
+│   ├── schemas/
+│   ├── services/
+│   └── main.py
+├── .env.example
+└── requirements.txt
+```
+
+- `data/`: Temporary sample meal dataset
+- `routers/`: REST API endpoints
+- `schemas/`: Pydantic request and response models
+- `services/`: Meal filtering and sorting logic
+- `main.py`: Application initialization and middleware configuration
+
+### Data Flow
+
+```mermaid
+flowchart TD
+    subgraph Frontend["Frontend — Next.js / TypeScript"]
+        A[Quick Search / Custom Search] --> B[MealSearch Component]
+        B --> C[Frontend Service Layer]
+        B --> G[Search Results]
+    end
+
+    subgraph Backend["Backend — FastAPI / Python"]
+        D[API Router] --> E[Meal Service]
+        E --> F[Sample Meal Data]
+        F --> E
+        E --> D
+    end
+
+    C -->|HTTP POST /meals/search| D
+    D -->|JSON Response| C
+    C --> B
+```
+
+The frontend communicates with the backend using the native Fetch API. Search criteria are serialized into JSON, validated by the backend, and processed before the resulting meals are returned to the frontend.
 
 ## Getting Started
 
@@ -69,28 +131,159 @@ Search state is managed by the parent search component, allowing quick search an
 
 - Node.js
 - npm
+- Python
 
 ### Installation
 
 Clone the repository and navigate to the project directory.
 
-Install dependencies:
+```bash
+git clone https://github.com/chrismar303/lean-me-ai.git
+cd lean-me-ai
+```
+
+### Frontend Setup
+
+Install frontend dependencies from the project root:
 
 ```bash
 npm install
 ```
 
-Start the development server:
+Create a `.env.local` file in the project root using `.env.example` as a reference.
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+Start the frontend development server:
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+The frontend is available at `http://localhost:3000`.
 
-### Code Quality
+### Backend Setup
 
-Run TypeScript validation:
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Windows (Git Bash):**
+
+```bash
+source .venv/Scripts/activate
+```
+
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+Install backend dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Create a `.env` file in the backend directory using `.env.example` as a reference.
+
+```env
+ALLOWED_ORIGINS=http://localhost:3000
+```
+
+Start the backend development server:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The backend is available at `http://localhost:8000`.
+
+Both the frontend and backend servers must be running for meal search functionality to work.
+
+### Environment Variables
+
+| Variable              | Location       | Description                                      | Development Value       |
+| --------------------- | -------------- | ------------------------------------------------ | ----------------------- |
+| `NEXT_PUBLIC_API_URL` | `.env.local`   | Backend API base URL                             | `http://localhost:8000` |
+| `ALLOWED_ORIGINS`     | `backend/.env` | Comma-separated list of allowed frontend origins | `http://localhost:3000` |
+
+Environment files are excluded from version control. Example configuration files are provided in the repository.
+
+Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser and must not contain sensitive information.
+
+## API Reference
+
+### Endpoints
+
+| Method | Endpoint        | Description                    |
+| ------ | --------------- | ------------------------------ |
+| GET    | `/health`       | Check backend availability     |
+| POST   | `/meals/search` | Search, filter, and sort meals |
+
+### Interactive API Documentation
+
+FastAPI provides automatically generated API documentation:
+
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+- OpenAPI schema: `http://localhost:8000/openapi.json`
+
+### Meal Search
+
+`POST /meals/search`
+
+Example request:
+
+```json
+{
+  "maxCalories": 400,
+  "minProtein": 30,
+  "sortBy": "calories-asc"
+}
+```
+
+Example response:
+
+```json
+[
+  {
+    "id": "1",
+    "name": "Grilled Chicken Sandwich",
+    "restaurant": "Sample Grill",
+    "calories": 390,
+    "protein": 35,
+    "vegetarian": false
+  }
+]
+```
+
+The backend validates incoming search criteria, applies the requested filters and sorting preferences, and returns matching meals.
+
+Invalid requests return an HTTP `422 Unprocessable Entity` response. Searches with no matching meals return an empty array.
+
+## Code Quality
+
+Run TypeScript validation from the project root:
 
 ```bash
 npx tsc --noEmit
@@ -102,34 +295,41 @@ Run ESLint:
 npm run lint
 ```
 
-### Production Build
+## Production Build
+
+Build and start the frontend:
 
 ```bash
 npm run build
 npm run start
 ```
 
+A running backend and correctly configured environment variables are required for full-stack functionality.
+
 ## Development Roadmap
 
-| Version | Milestone                                    |
-| ------- | -------------------------------------------- |
-| v0.1    | Interactive frontend prototype               |
-| v0.2    | Backend API and full-stack integration       |
-| v0.3    | Nutrition database and real restaurant data  |
-| v0.4    | Location-based restaurant and meal discovery |
-| v0.5    | Machine learning recommendation engine       |
-| v0.6    | Conversational AI agent and tool integration |
-| v1.0    | Deployed MVP with testing and documentation  |
+| Version | Milestone                                    | Status      |
+| ------- | -------------------------------------------- | ----------- |
+| v0.1    | Interactive frontend prototype               | Completed   |
+| v0.2    | Backend API and full-stack integration       | In Progress |
+| v0.3    | Nutrition database and real restaurant data  | Planned     |
+| v0.4    | Location-based restaurant and meal discovery | Planned     |
+| v0.5    | Machine learning recommendation engine       | Planned     |
+| v0.6    | Conversational AI agent and tool integration | Planned     |
+| v1.0    | Deployed MVP with testing and documentation  | Planned     |
 
 ## Current Limitations
 
 - Meal and restaurant information is fictional and intended for demonstration purposes.
 - Location input does not currently influence search results.
 - Meal recommendations use deterministic filtering and sorting rather than machine learning.
-- Search processing currently occurs on the client.
-- Backend services and persistent data storage have not yet been implemented.
+- Persistent data storage has not yet been implemented.
+- Loading indicators and user-facing API error messages have not yet been implemented.
+- The integrated backend has not yet been deployed to production.
 - Full accessibility compliance has not been verified. Color contrast improvements remain under consideration.
 
 ## Project Status
 
-LeanMe AI is under active development. Future versions will introduce backend services, verified nutritional data, geospatial search, machine learning recommendations, and AI-powered food discovery.
+LeanMe AI is under active development. The frontend and backend are currently integrated in the local development environment.
+
+Future versions will introduce persistent data storage, verified nutritional data, geospatial search, machine learning recommendations, and AI-powered food discovery.
