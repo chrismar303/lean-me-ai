@@ -1,17 +1,28 @@
 'use client'
 
-import {useState} from 'react'
+import {useState, useRef, useEffect} from 'react'
 import LocationInput from '@/components/LocationInput'
 import QuickSearch from '@/components/QuickSearch'
 import SearchForm from '@/components/SearchForm'
 import SearchResults from '@/components/SearchResults'
-import type {Meal} from '@/types/meal'
+import SearchLoading from '@/components/SearchLoading'
+import SearchError from '@/components/SearchError'
 import type {SearchFilters} from '@/types/search'
+import type {SearchState} from '@/types/searchState'
 import {searchMeals} from '@/services/mealService'
 
 export default function MealSearch() {
-  const [results, setResults] = useState<Meal[] | null>(null)
+  const [searchState, setSearchState] = useState<SearchState>({
+    status: 'idle'
+  })
   const [location, setLocation] = useState('')
+  const abortControllerRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort()
+    }
+  }, [])
 
   async function handleSearch(filters: SearchFilters): Promise<void> {
     const searchOptions: SearchFilters = {
@@ -19,11 +30,26 @@ export default function MealSearch() {
       location: location.trim() || undefined
     }
 
+    abortControllerRef.current?.abort() // cancel any preexisting request
+    const controller = new AbortController()
+    abortControllerRef.current = controller
+
+    setSearchState({status: 'loading'})
+
     try {
-      const meals = await searchMeals(searchOptions)
-      setResults(meals)
+      const meals = await searchMeals(searchOptions, controller.signal)
+
+      if (controller.signal.aborted) return
+
+      setSearchState({status: 'success', meals})
     } catch (error) {
+      if (controller.signal.aborted) return
+
       console.error('Meal search failed:', error)
+      setSearchState({
+        status: 'error',
+        message: 'Unable to find meals. Please try again.'
+      })
     }
   }
 
@@ -49,11 +75,23 @@ export default function MealSearch() {
       <SearchForm onSearch={handleSearch} />
 
       <div role="status" className="sr-only">
-        {results !== null &&
-          `${results.length} ${results.length === 1 ? 'meal' : 'meals'} found`}
+        {searchState.status === 'loading' && 'Finding meals...'}
+
+        {searchState.status === 'success' &&
+          `${searchState.meals.length} ${searchState.meals.length === 1 ? 'meal' : 'meals'} found`}
+
+        {searchState.status === 'error' && searchState.message}
       </div>
 
-      {results !== null && <SearchResults meals={results} />}
+      {searchState.status === 'loading' && <SearchLoading />}
+
+      {searchState.status === 'error' && (
+        <SearchError message={searchState.message} />
+      )}
+
+      {searchState.status === 'success' && (
+        <SearchResults meals={searchState.meals} />
+      )}
     </div>
   )
 }
