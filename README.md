@@ -69,20 +69,18 @@ LeanMe AI uses a full-stack architecture with a component-based frontend and a l
 src/
 ├── app/
 ├── components/
-├── data/
 ├── services/
-├── types/
-└── utils/
+└── types/
 ```
 
 - `app/`: Application pages and layouts
 - `components/`: Reusable user interface components
-- `data/`: Legacy frontend sample meal dataset
 - `services/`: Backend API communication
 - `types/`: Shared TypeScript types and interfaces
-- `utils/`: Legacy frontend filtering and sorting utilities
 
 Search state is managed by the parent search component, allowing quick search and custom search to share the same API integration.
+
+The frontend delegates meal filtering and sorting to the backend, which serves as the single source of truth for meal data and search processing.
 
 ### Backend
 
