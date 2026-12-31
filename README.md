@@ -29,8 +29,11 @@ _Currently running v0.1, an interactive frontend prototype using sample nutritio
 - Environment-based CORS configuration
 - Location input for future location-based search
 - Input validation and empty-result handling
+- Asynchronous meal search with loading, success, and error states
+- Request cancellation using AbortController to prevent outdated search results
+- Automatic request cleanup when the search component unmounts
 - Responsive desktop and mobile layouts
-- Keyboard navigation and accessible search result announcements
+- Keyboard navigation, accessible search status announcements, and reduced-motion support
 
 ## Technology Stack
 
@@ -125,6 +128,25 @@ flowchart TD
 
 The frontend communicates with the backend using the native Fetch API. Search criteria are serialized into JSON, validated by the backend, and processed before the resulting meals are returned to the frontend.
 
+### Search Lifecycle Management
+
+The frontend uses a TypeScript discriminated union to manage mutually exclusive search states: idle, loading, success, and error.
+
+Each search creates an AbortController to cancel previous requests and prevent outdated responses from overwriting newer results. Outstanding requests are also cancelled when the search component unmounts.
+
+Search status changes are communicated through a persistent ARIA live region, while loading animations respect the user's reduced-motion preferences.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Loading: Search initiated
+    Loading --> Success: Request succeeds
+    Loading --> Error: Request fails
+    Loading --> Loading: Cancel and restart
+    Success --> Loading: New search
+    Error --> Loading: Retry
+```
+
 ## Getting Started
 
 ### Prerequisites
@@ -140,6 +162,14 @@ Clone the repository and navigate to the project directory.
 ```bash
 git clone https://github.com/chrismar303/lean-me-ai.git
 cd lean-me-ai
+```
+
+### Branch
+
+Change to `backend` branch
+
+```bash
+git switch backend
 ```
 
 ### Frontend Setup
@@ -166,7 +196,7 @@ The frontend is available at `http://localhost:3000`.
 
 ### Backend Setup
 
-Navigate to the backend directory:
+Open a separate terminal from the project root and navigate to the backend directory:
 
 ```bash
 cd backend
@@ -324,9 +354,10 @@ A running backend and correctly configured environment variables are required fo
 - Location input does not currently influence search results.
 - Meal recommendations use deterministic filtering and sorting rather than machine learning.
 - Persistent data storage has not yet been implemented.
-- Loading indicators and user-facing API error messages have not yet been implemented.
 - The integrated backend has not yet been deployed to production.
 - Full accessibility compliance has not been verified. Color contrast improvements remain under consideration.
+- Automated frontend lifecycle and request cancellation tests have not yet been implemented.
+- Screen reader announcements have not yet been verified using assistive technology.
 
 ## Project Status
 
